@@ -1,0 +1,1 @@
+UPDATE crypts SET price = $1 WHERE cryptname = $2
