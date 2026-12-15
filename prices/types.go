@@ -2,10 +2,12 @@ package prices
 
 import (
 	"database/sql"
+	"sync"
 	"sync/atomic"
 )
 
 type Cryptos struct {
+	mu     sync.Mutex
 	prices atomic.Pointer[map[string]float64]
 }
 

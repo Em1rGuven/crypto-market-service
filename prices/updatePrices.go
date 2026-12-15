@@ -8,9 +8,12 @@ import (
 	"github.com/Em1rGuven/crypto-market-service/database"
 )
 
+const EXTERNAL_COINT_NAME string = "Polkadot"
+
 func (c *Container) StartLifecycle(ctx context.Context) { // Tüm kripto yaşam döngüsünü başlatır
 	c.FillPrices()
 	go c.UpdatePrices(ctx)
+	go c.UpdateExternalCoin(ctx)
 	go c.SavePrices(ctx)
 }
 
@@ -26,6 +29,10 @@ func (c *Container) UpdatePrices(ctx context.Context) { // Her 600ms'de bir tüm
 			}
 			newPrices := make(map[string]float64, len(*old))
 			for coin, value := range *old {
+				if coin == EXTERNAL_COINT_NAME {
+					newPrices[coin] = value
+					continue
+				}
 				change := rand.NormFloat64() * 0.01
 				newPrice := value * (1 + change)
 				if newPrice <= 0 {

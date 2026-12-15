@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions name="ExternalCoinService"
+             targetNamespace="http://crypto.local/soap"
+             xmlns="http://schemas.xmlsoap.org/wsdl/"
+             xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+             xmlns:tns="http://crypto.local/soap"
+             xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+
+  <message name="GetPriceRequest">
+    <part name="name" type="xsd:string"/>
+  </message>
+  <message name="GetPriceResponse">
+    <part name="price" type="xsd:double"/>
+  </message>
+
+  <portType name="CoinPortType">
+    <operation name="GetExternalPrice">
+      <input message="tns:GetPriceRequest"/>
+      <output message="tns:GetPriceResponse"/>
+    </operation>
+  </portType>
+
+  <binding name="CoinBinding" type="tns:CoinPortType">
+    <soap:binding style="rpc" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <operation name="GetExternalPrice">
+      <soap:operation soapAction="GetExternalPrice"/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+    </operation>
+  </binding>
+
+  <service name="ExternalCoinService">
+    <port name="CoinPort" binding="tns:CoinBinding">
+      <soap:address location="http://localhost:8080/wsdl"/>
+    </port>
+  </service>
+</definitions>
