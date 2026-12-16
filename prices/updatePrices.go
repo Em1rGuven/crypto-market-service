@@ -2,13 +2,14 @@ package prices
 
 import (
 	"context"
+	"log"
 	"math/rand/v2"
 	"time"
 
 	"github.com/Em1rGuven/crypto-market-service/database"
 )
 
-const EXTERNAL_COINT_NAME string = "Polkadot"
+const EXTERNAL_COIN_NAME string = "Polkadot"
 
 func (c *Container) StartLifecycle(ctx context.Context) { // Tüm kripto yaşam döngüsünü başlatır
 	c.FillPrices()
@@ -29,7 +30,7 @@ func (c *Container) UpdatePrices(ctx context.Context) { // Her 600ms'de bir tüm
 			}
 			newPrices := make(map[string]float64, len(*old))
 			for coin, value := range *old {
-				if coin == EXTERNAL_COINT_NAME {
+				if coin == EXTERNAL_COIN_NAME {
 					newPrices[coin] = value
 					continue
 				}
@@ -55,7 +56,7 @@ func (c *Container) SavePrices(ctx context.Context) {
 		case <-ticker.C:
 			snapshot := c.CryptoPrices.prices.Load()
 			if err := database.SavePrices(c.DB, *snapshot); err != nil {
-				return
+				log.Println(err)
 			}
 		case <-ctx.Done():
 			return

@@ -8,7 +8,9 @@ import (
 	"syscall"
 
 	service "github.com/Em1rGuven/crypto-market-service/compiled-protos/github.com/Em1rGuven/crypto-market-service/compiled-protos/v1"
+	"github.com/Em1rGuven/crypto-market-service/handlers"
 	"github.com/Em1rGuven/crypto-market-service/prices"
+	"github.com/gofiber/fiber/v2"
 	"google.golang.org/grpc"
 )
 
@@ -16,6 +18,8 @@ type Server struct {
 	service.UnimplementedCoinServiceServer
 
 	db         *sql.DB
+	app        *fiber.App
+	h          *handlers.Handlers
 	grpcServer *grpc.Server
 	container  *prices.Container
 }
@@ -36,6 +40,7 @@ func main() {
 		cancel()
 		server.grpcServer.GracefulStop()
 		_ = server.container.SaveLast()
+		_ = server.app.Shutdown()
 		_ = server.db.Close()
 	}()
 }

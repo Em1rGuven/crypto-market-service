@@ -28,5 +28,8 @@ func StartPrices(db *sql.DB) (map[string]float64, error) {
 		}
 		prices[name] = price
 	}
+	if rows.Err() != nil {
+		return prices, err
+	}
 	return prices, nil
 }

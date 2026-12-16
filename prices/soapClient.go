@@ -35,7 +35,7 @@ func (c *Container) UpdateExternalCoin(ctx context.Context) {
 }
 
 func (c *Container) syncExternalCoin(ctx context.Context) {
-	price, err := fetchExternalCoinPrice(ctx, EXTERNAL_COINT_NAME)
+	price, err := fetchExternalCoinPrice(ctx, EXTERNAL_COIN_NAME)
 	if err != nil || price <= 0 {
 		log.Printf("soap fetch error: %v", err)
 		return
@@ -49,7 +49,7 @@ func (c *Container) syncExternalCoin(ctx context.Context) {
 	for k, v := range *old {
 		newPrices[k] = v
 	}
-	newPrices[EXTERNAL_COINT_NAME] = price
+	newPrices[EXTERNAL_COIN_NAME] = price
 	c.CryptoPrices.prices.Store(&newPrices)
 }
 
