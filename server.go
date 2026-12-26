@@ -142,4 +142,10 @@ func (s *Server) Routes() {
 	s.app.Post("/sell/:crypto", func(c *fiber.Ctx) error {
 		return s.h.Sell(c)
 	})
+
+	s.app.Get("/users/:userid/portfolio", s.h.UserPortfolio)
+	s.app.Get("/users/:userid/net-worth", s.h.UserNetWorth)
+	s.app.Get("/transactions", s.h.TransactionHistory)
+	s.app.Get("/market/summary", s.h.MarketSummary)
+	s.app.Get("/users/masked", s.h.MaskedUsers)
 }

@@ -46,12 +46,14 @@ func (h *Handlers) Buy(c *fiber.Ctx) error {
 			"err":  "invalid entity",
 		})
 	}
+
 	if err := transactions.Buy(h.DB, req.UserID, crypto, req.Amount, price); err != nil {
 		return c.JSON(fiber.Map{
 			"code": 500,
 			"err":  err.Error(),
 		})
 	}
+
 	return c.JSON(fiber.Map{
 		"message": "done",
 	})
@@ -86,6 +88,7 @@ func (h *Handlers) Sell(c *fiber.Ctx) error {
 			"err": err,
 		})
 	}
+
 	return c.JSON(fiber.Map{
 		"message": "done",
 	})
